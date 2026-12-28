@@ -1,13 +1,16 @@
 import { forwardRef } from "react";
-import type { ButtonHTMLAttributes } from "react";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
+import styles from "./Button.module.css";
 
-export type ButtonVariant = "primary" | "secondary";
-export type ButtonSize = "small" | "medium" | "large";
+export type ButtonVariant = "primary" | "secondary" | "demo";
+export type ButtonSize = "md";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
   isLoading?: boolean;
+  leftIcon?: ReactNode;
+  rightIcon?: ReactNode;
   fullWidth?: boolean;
 }
 
@@ -15,8 +18,10 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
       variant = "primary",
-      size = "medium",
+      size = "md",
       isLoading = false,
+      leftIcon,
+      rightIcon,
       fullWidth = false,
       disabled,
       className,
@@ -26,39 +31,35 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref,
   ) => {
-    const classes = [
-      "button",
-      `button--variant-${variant}`,
-      `button--size-${size}`,
-      fullWidth ? "button--full-width" : "",
-      isLoading ? "button--loading" : "",
-      className ?? "",
-    ]
-      .filter(Boolean)
-      .join(" ");
-
     return (
       <button
         ref={ref}
         type={type}
-        className={classes}
+        className={`
+          ${styles.button}
+          ${styles[`button--${variant}`]}
+          ${styles[`button--size-${size}`]}
+          ${fullWidth ? styles["button--full-width"] : ""}
+          ${isLoading ? styles["button--loading"] : ""}
+          ${className ?? ""}
+        `.trim()}
         disabled={disabled || isLoading}
         aria-busy={isLoading}
         data-variant={variant}
-        data-size={size}
         data-loading={isLoading || undefined}
         {...restProps}
       >
+        {leftIcon && <span className={styles.icon}>{leftIcon}</span>}
         {isLoading ? (
-          <span className="button__loader" aria-label="Loading">
+          <span className={styles.loader} aria-label="Загрузка">
             ⏳
           </span>
         ) : (
-          <span className="button__content">{children}</span>
+          <span className={styles.content}>{children}</span>
         )}
+        {rightIcon && <span className={styles.icon}>{rightIcon}</span>}
       </button>
     );
   },
 );
-
 Button.displayName = "Button";

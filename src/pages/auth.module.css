@@ -1,0 +1,31 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-width: 420px;
+}
+
+.formActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+.formLink {
+  color: var(--color-action);
+  font-size: 15px;
+  line-height: 20px;
+  text-decoration: none;
+}
+
+.formLink:hover {
+  text-decoration: underline;
+}
+
+.formError {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-error-hint);
+}

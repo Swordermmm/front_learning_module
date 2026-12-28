@@ -1,0 +1,66 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  border: var(--control-border) solid transparent;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+  color: var(--color-text-body);
+  background: transparent;
+}
+
+.button:focus-visible {
+  outline: var(--focus-ring) solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+}
+
+/* Размеры */
+.button--sm {
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+}
+
+.button--md {
+  width: 44px;
+  height: 44px;
+  font-size: 16px;
+}
+
+/* Ghost */
+.button--ghost:hover:not(:disabled) {
+  background-color: var(--color-hover-subtle);
+}
+
+.button--ghost:active:not(:disabled) {
+  background-color: var(--color-pressed-subtle);
+}
+
+/* Primary */
+.button--primary {
+  background-color: var(--color-action);
+  color: #FFFFFF;
+}
+
+.button--primary:hover:not(:disabled) {
+  background-color: var(--color-action-hover);
+}
+
+/* Secondary */
+.button--secondary {
+  border-color: var(--color-border-control);
+}
+
+.button--secondary:hover:not(:disabled) {
+  background-color: var(--color-hover-subtle);
+  border-color: var(--color-action);
+}
+
+.loader {
+  display: inline-flex;
+}

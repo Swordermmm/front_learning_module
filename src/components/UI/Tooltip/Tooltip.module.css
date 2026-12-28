@@ -1,0 +1,18 @@
+.trigger {
+  display: inline-block;
+}
+
+.content {
+  position: absolute;
+  z-index: 9999;
+  padding: 8px 12px;
+  background-color: var(--color-text-heading);
+  color: #FFFFFF;
+  border-radius: var(--radius-md);
+  font-family: var(--font-family);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(27, 59, 51, 0.2);
+}

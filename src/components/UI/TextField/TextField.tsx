@@ -1,6 +1,7 @@
 import { forwardRef, useId } from "react";
-import { Input } from "./Input";
-import type { InputProps } from "./Input";
+import { Input } from "../Input/Input";
+import type { InputProps } from "../Input/Input";
+import styles from "./TextField.module.css";
 
 export interface TextFieldProps extends Omit<
   InputProps,
@@ -22,8 +23,8 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
     const helperId = `${inputId}-helper`;
 
     return (
-      <div className="text-field">
-        <label htmlFor={inputId} className="text-field__label">
+      <div className={styles.field}>
+        <label htmlFor={inputId} className={styles.label}>
           {label}
         </label>
 
@@ -31,16 +32,14 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
           ref={ref}
           id={inputId}
           error={error}
-          aria-describedby={
-            errorText ? helperId : helperText ? helperId : undefined
-          }
+          aria-describedby={errorText || helperText ? helperId : undefined}
           {...inputProps}
         />
 
         {(helperText || errorText) && (
           <span
             id={helperId}
-            className="text-field__helper"
+            className={`${styles.helper} ${error ? styles["helper--error"] : ""}`}
             data-error={error || undefined}
           >
             {errorText || helperText}

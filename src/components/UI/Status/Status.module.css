@@ -1,0 +1,30 @@
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  font-weight: var(--font-weight-medium);
+}
+
+.status--success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+.status--info {
+  background-color: var(--color-info-bg);
+  color: var(--color-info-text);
+}
+
+.status--warning {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning-text);
+}
+
+.status--error {
+  background-color: var(--color-error-bg);
+  color: var(--color-error-text);
+}

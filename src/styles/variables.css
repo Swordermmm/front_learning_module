@@ -1,0 +1,105 @@
+/* src/styles/variables.css — CSS Custom Properties для CSS Modules */
+:root {
+  --color-surface-page: #F5F4EE;
+  --color-surface-card: #FFFFFF;
+  --color-surface-inset: #EAF2E9;
+  --color-surface-subtle: #F6F8F4;
+  --color-demo: #EEF0EB;
+
+  /* Текст */
+  --color-text-heading: #183B33;
+  --color-text-body: #263E38;
+  --color-text-muted: #556963;
+  --color-text-disabled: #62706B;
+
+  /* Действие */
+  --color-action: #154C3C;
+  --color-action-hover: #103F32;
+  --color-action-pressed: #0D3229;
+
+  /* Фокус */
+  --color-focus: #2F71B3;
+
+  /* Ошибка */
+  --color-border-error: #BA5144;
+  --color-error-text: #8D3B32;
+  --color-error-hint: #913D34;
+
+  /* Границы */
+  --color-border: #D6DFD6;
+  --color-border-control: #B6C7BA;
+  --color-border-empty: #789C85;
+
+  /* Состояния */
+  --color-disabled-bg: #EDF0ED;
+  --color-hover-subtle: #E1EDDA;
+  --color-pressed-subtle: #D4E3D0;
+  --color-accent: #E8F3AC;
+
+  /* Статусы */
+  --color-success-bg: #DDEEE4;
+  --color-success-text: #285945;
+  --color-info-bg: #E9EDF7;
+  --color-info-text: #3E527B;
+  --color-warning-bg: #FCEDD2;
+  --color-warning-text: #765014;
+  --color-error-bg: #FBE9E5;
+
+  /* Типографика */
+  --font-family: 'Inter', system-ui, sans-serif;
+  --font-size-heading: 42px;
+  --font-size-section: 23px;
+  --font-size-intro: 17px;
+  --font-size-body: 16px;
+  --font-size-label: 14px;
+  --font-size-caption: 13px;
+  --font-size-button: 15px;
+
+  --line-height-heading: 56px;
+  --line-height-section: 31px;
+  --line-height-intro: 23px;
+  --line-height-body: 22px;
+  --line-height-label: 19px;
+  --line-height-caption: 18px;
+  --line-height-button: 20px;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* Размеры */
+  --control-height: 44px;
+  --textarea-min-height: 70px;
+  --focus-ring: 2px;
+  --control-border: 1px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+
+  /* Отступы */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 22px;
+  --space-xl: 24px;
+  --space-2xl: 26px;
+  --space-3xl: 56px;
+}
+
+/* Мобильная версия: телефонные токены типографики и компактные отступы (лист UI-кита) */
+@media (max-width: 720px) {
+  :root {
+    --font-size-heading: 29px;
+    --line-height-heading: 39px;
+    --font-size-section: 20px;
+    --line-height-section: 27px;
+    --font-size-intro: 15px;
+    --line-height-intro: 20px;
+    --font-size-body: 15px;
+    --line-height-body: 20px;
+
+    --space-lg: 16px;
+    --space-2xl: 18px;
+    --space-3xl: 16px;
+  }
+}

@@ -1,11 +1,12 @@
 import { forwardRef } from "react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import styles from "./IconButton.module.css";
 
 export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   icon: ReactNode;
   ariaLabel: string;
-  variant?: "primary" | "secondary";
-  size?: "small" | "medium" | "large";
+  variant?: "primary" | "secondary" | "ghost";
+  size?: "sm" | "md";
   isLoading?: boolean;
 }
 
@@ -14,8 +15,8 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
     {
       icon,
       ariaLabel,
-      variant = "primary",
-      size = "medium",
+      variant = "ghost",
+      size = "md",
       isLoading,
       disabled,
       className,
@@ -23,33 +24,24 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
     },
     ref,
   ) => {
-    const classes = [
-      "icon-button",
-      `icon-button--variant-${variant}`,
-      `icon-button--size-${size}`,
-      isLoading ? "ui-icon-button--loading" : "",
-      className ?? "",
-    ]
-      .filter(Boolean)
-      .join(" ");
-
     return (
       <button
         ref={ref}
         type="button"
-        className={classes}
+        className={`
+          ${styles.button}
+          ${styles[`button--${variant}`]}
+          ${styles[`button--size-${size}`]}
+          ${isLoading ? styles["button--loading"] : ""}
+          ${className ?? ""}
+        `.trim()}
         aria-label={ariaLabel}
         disabled={disabled || isLoading}
         aria-busy={isLoading}
         data-variant={variant}
-        data-size={size}
         {...rest}
       >
-        {isLoading ? (
-          <span className="icon-button__loader"> loading... </span>
-        ) : (
-          icon
-        )}
+        {isLoading ? <span className={styles.loader}>⏳</span> : icon}
       </button>
     );
   },

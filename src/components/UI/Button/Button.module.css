@@ -1,0 +1,112 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  height: var(--control-height);
+  padding: 12px 15px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-family);
+  font-size: var(--font-size-button);
+  line-height: var(--line-height-button);
+  font-weight: var(--font-weight-semibold);
+  border: var(--control-border) solid transparent;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  white-space: nowrap;
+}
+
+.button:focus-visible {
+  outline: var(--focus-ring) solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+}
+
+.button--primary {
+  background-color: var(--color-action);
+  color: #FFFFFF;
+  border-color: var(--color-action);
+}
+
+.button--primary:hover:not(:disabled) {
+  background-color: var(--color-action-hover);
+  border-color: var(--color-action-hover);
+}
+
+.button--primary:active:not(:disabled) {
+  background-color: var(--color-action-pressed);
+  border-color: var(--color-action-pressed);
+}
+
+.button--primary:disabled {
+  background-color: var(--color-disabled-bg);
+  color: var(--color-text-disabled);
+  border-color: var(--color-disabled-bg);
+}
+
+/* Secondary */
+.button--secondary {
+  background-color: var(--color-surface-card);
+  color: var(--color-text-body);
+  border-color: var(--color-border-control);
+}
+
+.button--secondary:hover:not(:disabled) {
+  background-color: var(--color-hover-subtle);
+  border-color: var(--color-action);
+}
+
+.button--secondary:active:not(:disabled) {
+  background-color: var(--color-pressed-subtle);
+  border-color: var(--color-action-pressed);
+}
+
+.button--secondary:disabled {
+  background-color: var(--color-disabled-bg);
+  color: var(--color-text-disabled);
+  border-color: var(--color-disabled-bg);
+}
+
+
+.button--demo {
+  background-color: var(--color-demo);
+  color: var(--color-text-body);
+  border-color: var(--color-border-control);
+}
+
+.button--demo:hover:not(:disabled) {
+  background-color: var(--color-hover-subtle);
+  border-color: var(--color-action);
+}
+
+.button--demo:active:not(:disabled) {
+  background-color: var(--color-pressed-subtle);
+}
+
+.button--demo:disabled {
+  background-color: var(--color-disabled-bg);
+  color: var(--color-text-disabled);
+  border-color: var(--color-disabled-bg);
+}
+
+.button--full-width {
+  width: 100%;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader {
+  display: inline-flex;
+}
+
+.content {
+  display: inline-flex;
+  align-items: center;
+}

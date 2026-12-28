@@ -13,4 +13,12 @@ export default defineConfig({
     '@': path.resolve(__dirname, './src'),
     },
   },
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://galacat.xyz:5017',
+        changeOrigin: true,
+      },
+    },
+  },
 })
